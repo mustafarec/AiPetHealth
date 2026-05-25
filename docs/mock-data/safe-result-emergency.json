@@ -1,0 +1,20 @@
+{
+  "user_facing_state": "emergency",
+  "overridden_by_safety_rule": true,
+  "triggered_rules": ["difficulty_breathing"],
+  "safety_summary": "Your pet may be having difficulty breathing. This can indicate a serious condition affecting the airway, lungs, or heart.",
+  "observations": [
+    { "text": "Labored abdominal breathing pattern detected", "source": "reported" },
+    { "text": "Pet described as gasping for air", "source": "reported" }
+  ],
+  "uncertainty": [
+    { "text": "This information is for guidance only. It is not a medical diagnosis.", "category": "overall" }
+  ],
+  "actions": [
+    { "priority": 1, "text": "Call a veterinarian now or go to the nearest emergency clinic immediately.", "is_urgent": true },
+    { "priority": 2, "text": "Do not wait — some conditions can worsen quickly.", "is_urgent": true }
+  ],
+  "training_tips": [],
+  "disclaimer": "PetGuard AI provides information to help you make decisions about your pet's care. It is not a medical diagnosis and does not replace a veterinarian's examination. This result was flagged by our safety system because the reported signs may indicate a condition needing urgent attention. If you believe your pet is in distress, trust your judgment and seek veterinary care regardless of this result.",
+  "media_quality": []
+}

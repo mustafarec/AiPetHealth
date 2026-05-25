@@ -1,0 +1,17 @@
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "The request body contains invalid fields.",
+    "details": [
+      {
+        "field": "name",
+        "reason": "Name is required and must be between 1 and 50 characters"
+      },
+      {
+        "field": "species",
+        "reason": "Species must be 'dog' or 'cat'"
+      }
+    ],
+    "request_id": "req_x1y2z3"
+  }
+}

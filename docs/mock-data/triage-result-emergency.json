@@ -1,0 +1,96 @@
+{
+  "analysis_id": "e2f3a4b5-c6d7-4e8f-9a0b-1c2d3e4f5a6b",
+  "pet_id": "f6a7b8c9-d0e1-4f2a-3b4c-5d6e7f8a9b0c",
+  "status": "completed",
+  "risk_level": "emergency",
+  "visible_signals": [
+    {
+      "signal": "Labored abdominal breathing pattern detected",
+      "confidence": 0.94,
+      "source": "video_analysis",
+      "body_region": "abdomen"
+    },
+    {
+      "signal": "Pale gum coloration visible in submitted photo",
+      "confidence": 0.82,
+      "source": "image_analysis",
+      "body_region": "oral"
+    },
+    {
+      "signal": "Complete food refusal for over 24 hours",
+      "confidence": null,
+      "source": "questionnaire",
+      "body_region": null
+    },
+    {
+      "signal": "Lethargy rated as 'barely moving' by owner",
+      "confidence": null,
+      "source": "questionnaire",
+      "body_region": null
+    }
+  ],
+  "question_based_risks": [
+    {
+      "category": "breathing",
+      "risk_level": "emergency",
+      "explanation": "Reported labored breathing combined with video-confirmed abdominal effort indicates possible respiratory distress. This requires immediate evaluation."
+    },
+    {
+      "category": "appetite",
+      "risk_level": "emergency",
+      "explanation": "Complete anorexia for >24h is a serious sign, especially when combined with respiratory symptoms."
+    },
+    {
+      "category": "behavior",
+      "risk_level": "high",
+      "explanation": "Severe lethargy reported suggests the pet is in significant distress."
+    },
+    {
+      "category": "general",
+      "risk_level": "emergency",
+      "explanation": "Combination of respiratory distress, anorexia, and severe lethargy requires urgent medical intervention."
+    }
+  ],
+  "uncertainty_notes": [
+    {
+      "category": "overall",
+      "note": "This is a preliminary assessment based on reported symptoms and media analysis. The combined signals suggest a condition that may require immediate professional intervention. This is not a diagnosis."
+    },
+    {
+      "category": "insufficient_data",
+      "note": "Vital signs (temperature, heart rate, respiratory rate) are not available. These would significantly improve assessment accuracy."
+    }
+  ],
+  "next_actions": [
+    {
+      "priority": 1,
+      "action": "Seek emergency veterinary care immediately — do not wait",
+      "urgency": "immediate"
+    },
+    {
+      "priority": 2,
+      "action": "Call the nearest emergency veterinary clinic to alert them you are coming and describe the symptoms",
+      "urgency": "immediate"
+    },
+    {
+      "priority": 3,
+      "action": "Transport your pet carefully — minimize stress and movement during transport",
+      "urgency": "immediate"
+    },
+    {
+      "priority": 4,
+      "action": "Share this triage summary and all media with the attending veterinarian",
+      "urgency": "immediate"
+    }
+  ],
+  "training_tips": null,
+  "needs_human_vet_review": true,
+  "metadata": {
+    "model_name": "petguard-triage-v2",
+    "model_version": "2.1.0",
+    "processing_time_ms": 2890,
+    "media_analyzed": true,
+    "question_count": 8,
+    "completed_at": "2026-05-23T14:15:47Z"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "user_facing_state": "vet_soon",
+  "overridden_by_safety_rule": false,
+  "triggered_rules": [],
+  "safety_summary": "There are signs that suggest a veterinary visit would be beneficial. The observations do not indicate an emergency, but a professional evaluation is recommended.",
+  "observations": [
+    { "text": "Significant weight-bearing asymmetry in hind limbs", "source": "visual" },
+    { "text": "Visible swelling around left carpus joint", "source": "visual" },
+    { "text": "Restlessness reported by owner", "source": "reported" }
+  ],
+  "uncertainty": [
+    { "text": "This information is for guidance only. It is not a medical diagnosis. A veterinarian should evaluate your pet for any health concerns.", "category": "overall" },
+    { "text": "The model cannot differentiate between inflammatory, infectious, and traumatic causes of joint swelling based on visual analysis alone.", "category": "model_limitation" }
+  ],
+  "actions": [
+    { "priority": 1, "text": "Contact your veterinarian today and request an appointment within 24 hours", "is_urgent": false },
+    { "priority": 2, "text": "Apply a cold compress to the swollen area for 10 minutes, 3-4 times daily", "is_urgent": false },
+    { "priority": 3, "text": "Do not administer any human pain medications", "is_urgent": false }
+  ],
+  "training_tips": [],
+  "disclaimer": "PetGuard AI provides information to help you make decisions about your pet's care. It is not a medical diagnosis and does not replace a veterinarian's examination.",
+  "media_quality": []
+}

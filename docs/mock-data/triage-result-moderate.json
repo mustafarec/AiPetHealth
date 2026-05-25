@@ -1,0 +1,102 @@
+{
+  "analysis_id": "b3f1a2c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c",
+  "pet_id": "d5e6f7a8-b9c0-4d1e-2f3a-4b5c6d7e8f9a",
+  "status": "completed",
+  "risk_level": "moderate",
+  "visible_signals": [
+    {
+      "signal": "Slight right-hind-limb favoring during gait",
+      "confidence": 0.87,
+      "source": "video_analysis",
+      "body_region": "hind_limb_right"
+    },
+    {
+      "signal": "Reduced appetite pattern reported over 48 hours",
+      "confidence": null,
+      "source": "questionnaire",
+      "body_region": null
+    },
+    {
+      "signal": "Mild lethargy during afternoon periods",
+      "confidence": null,
+      "source": "questionnaire",
+      "body_region": null
+    }
+  ],
+  "question_based_risks": [
+    {
+      "category": "mobility",
+      "risk_level": "moderate",
+      "explanation": "Reported limp/stiffness combined with video analysis suggests a mild musculoskeletal issue. Age and breed contribute to higher baseline risk."
+    },
+    {
+      "category": "appetite",
+      "risk_level": "moderate",
+      "explanation": "Reduced food intake reported; may indicate pain-related appetite suppression or underlying gastrointestinal disturbance."
+    },
+    {
+      "category": "behavior",
+      "risk_level": "low",
+      "explanation": "Reported lethargy is mild and may be pain-related. No severe behavioral changes noted."
+    }
+  ],
+  "uncertainty_notes": [
+    {
+      "category": "overall",
+      "note": "This assessment is based on a single observation point. Conditions can change rapidly. This is not a diagnosis. Always consult a licensed veterinarian for health concerns."
+    },
+    {
+      "category": "video_quality",
+      "note": "Video angle was suboptimal for full gait analysis. A direct side-view video on a flat surface would improve confidence. Only the right hind limb was clearly visible."
+    },
+    {
+      "category": "insufficient_data",
+      "note": "No prior analysis history for this pet is available for comparison. Trends over multiple assessments provide higher confidence."
+    }
+  ],
+  "next_actions": [
+    {
+      "priority": 1,
+      "action": "Schedule a non-emergency veterinary appointment within 48 hours for a physical examination",
+      "urgency": "within_48h"
+    },
+    {
+      "priority": 2,
+      "action": "Restrict physical activity — avoid stairs, jumping, running, and long walks until evaluated",
+      "urgency": "immediate"
+    },
+    {
+      "priority": 3,
+      "action": "Monitor food and water intake; record amounts daily in the journal",
+      "urgency": "ongoing"
+    },
+    {
+      "priority": 4,
+      "action": "If symptoms worsen, your pet stops eating entirely, or shows signs of severe pain, seek emergency veterinary care immediately",
+      "urgency": "ongoing"
+    }
+  ],
+  "training_tips": [
+    {
+      "title": "Gentle Passive Range-of-Motion Exercises",
+      "description": "While your pet is resting calmly, gently move the affected leg through its natural range of motion. Flex and extend the hip, knee, and ankle joints 3–5 times per session, 2–3 times daily. Keep movements slow and within your pet's comfort zone.",
+      "applicable_species": ["dog"],
+      "caution": "Stop immediately if your pet vocalizes, pulls away, or shows any sign of pain. Do not force any movement."
+    },
+    {
+      "title": "Creating a Low-Stress Recovery Environment",
+      "description": "Set up a quiet, comfortable recovery area away from high-traffic zones. Use non-slip mats on hard floors. Keep food, water, and a comfortable bed within easy reach to minimize unnecessary movement.",
+      "applicable_species": ["dog", "cat"],
+      "caution": null
+    }
+  ],
+  "needs_human_vet_review": false,
+  "metadata": {
+    "model_name": "petguard-triage-v2",
+    "model_version": "2.1.0",
+    "processing_time_ms": 3245,
+    "media_analyzed": true,
+    "question_count": 8,
+    "completed_at": "2026-05-23T10:00:32Z"
+  }
+}

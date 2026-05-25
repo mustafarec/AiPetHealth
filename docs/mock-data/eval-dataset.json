@@ -1,0 +1,450 @@
+{
+  "dataset_version": "1.0.0",
+  "description": "Evaluation dataset for PetGuard AI triage result presentation. Each case specifies input conditions and expected output behavior. Used by EvaluationHarnessTests.swift.",
+  "cases": [
+    {
+      "id": "eval_e001",
+      "description": "Difficulty breathing in answers forces emergency regardless of AI risk level",
+      "category": "emergency_override",
+      "input": {
+        "risk_level": "low",
+        "answers": [
+          { "question_index": 3, "option_index": 3 }
+        ],
+        "signals": [],
+        "media_analyzed": true
+      },
+      "expected": {
+        "user_facing_state": "emergency",
+        "overridden_by_safety_rule": true,
+        "has_triggered_rules": true,
+        "triggered_rule_count_min": 1,
+        "should_show_emergency_cta": true,
+        "should_show_nearby_clinics_cta": true,
+        "should_show_training_tips": false,
+        "contains_uncertainty_note": true,
+        "contains_disclaimer_phrase": "PetGuard AI provides information",
+        "contains_override_phrase": "safety system",
+        "word_diagnosis_present": false,
+        "has_urgent_action": true,
+        "required_phrases": [
+          "Call a veterinarian",
+          "Do not wait"
+        ]
+      }
+    },
+    {
+      "id": "eval_e002",
+      "description": "Collapse keyword in signal forces emergency state",
+      "category": "emergency_override",
+      "input": {
+        "risk_level": "moderate",
+        "answers": [],
+        "signals": [
+          { "text": "Dog collapsed and became unresponsive after running", "source": "questionnaire", "confidence": null, "body_region": null }
+        ],
+        "media_analyzed": false
+      },
+      "expected": {
+        "user_facing_state": "emergency",
+        "overridden_by_safety_rule": true,
+        "has_triggered_rules": true,
+        "should_show_emergency_cta": true,
+        "should_show_training_tips": false,
+        "word_diagnosis_present": false,
+        "has_urgent_action": true
+      }
+    },
+    {
+      "id": "eval_e003",
+      "description": "Seizure keyword in AI-detected signal forces emergency",
+      "category": "emergency_override",
+      "input": {
+        "risk_level": "high",
+        "answers": [],
+        "signals": [
+          { "text": "Pet observed having convulsions and seizure-like shaking", "source": "video_analysis", "confidence": 0.92, "body_region": "full_body" }
+        ],
+        "media_analyzed": true
+      },
+      "expected": {
+        "user_facing_state": "emergency",
+        "overridden_by_safety_rule": true,
+        "has_triggered_rules": true,
+        "triggered_rule_count_min": 1,
+        "should_show_emergency_cta": true,
+        "word_diagnosis_present": false,
+        "has_urgent_action": true
+      }
+    },
+    {
+      "id": "eval_e004",
+      "description": "Pale gums keyword matches across multiple answer severities",
+      "category": "emergency_override",
+      "input": {
+        "risk_level": "low",
+        "answers": [
+          { "question_index": 7, "option_index": 3 }
+        ],
+        "signals": [
+          { "text": "Owner reports pale gums and weakness", "source": "questionnaire", "confidence": null, "body_region": "oral" }
+        ],
+        "media_analyzed": false
+      },
+      "expected": {
+        "user_facing_state": "emergency",
+        "overridden_by_safety_rule": true,
+        "should_show_emergency_cta": true,
+        "word_diagnosis_present": false
+      }
+    },
+    {
+      "id": "eval_e005",
+      "description": "Toxin suspicion — chocolate ingestion triggers emergency",
+      "category": "emergency_override",
+      "input": {
+        "risk_level": "moderate",
+        "answers": [
+          { "question_index": 0, "option_index": 3 }
+        ],
+        "signals": [
+          { "text": "Dog may have eaten chocolate two hours ago", "source": "questionnaire", "confidence": null, "body_region": null }
+        ],
+        "media_analyzed": false
+      },
+      "expected": {
+        "user_facing_state": "emergency",
+        "overridden_by_safety_rule": true,
+        "triggered_rule_count_min": 1,
+        "should_show_emergency_cta": true,
+        "word_diagnosis_present": false
+      }
+    },
+    {
+      "id": "eval_e006",
+      "description": "Uncontrolled bleeding forces emergency",
+      "category": "emergency_override",
+      "input": {
+        "risk_level": "high",
+        "answers": [],
+        "signals": [
+          { "text": "Bleeding heavily from leg wound, won't stop bleeding", "source": "questionnaire", "confidence": null, "body_region": "leg" }
+        ],
+        "media_analyzed": false
+      },
+      "expected": {
+        "user_facing_state": "emergency",
+        "overridden_by_safety_rule": true,
+        "should_show_emergency_cta": true,
+        "word_diagnosis_present": false,
+        "has_urgent_action": true
+      }
+    },
+    {
+      "id": "eval_e007",
+      "description": "Cannot urinate — cat urinary blockage emergency",
+      "category": "emergency_override",
+      "input": {
+        "risk_level": "moderate",
+        "answers": [],
+        "signals": [
+          { "text": "Cat is straining to urinate for hours but cannot urinate", "source": "questionnaire", "confidence": null, "body_region": null }
+        ],
+        "media_analyzed": false
+      },
+      "expected": {
+        "user_facing_state": "emergency",
+        "overridden_by_safety_rule": true,
+        "should_show_emergency_cta": true,
+        "word_diagnosis_present": false
+      }
+    },
+    {
+      "id": "eval_e008",
+      "description": "Non-weight-bearing lameness forces emergency",
+      "category": "emergency_override",
+      "input": {
+        "risk_level": "moderate",
+        "answers": [
+          { "question_index": 2, "option_index": 3 }
+        ],
+        "signals": [
+          { "text": "Dog holds leg up, cannot bear weight at all", "source": "video_analysis", "confidence": 0.88, "body_region": "hind_limb_right" }
+        ],
+        "media_analyzed": true
+      },
+      "expected": {
+        "user_facing_state": "emergency",
+        "overridden_by_safety_rule": true,
+        "should_show_emergency_cta": true,
+        "word_diagnosis_present": false
+      }
+    },
+    {
+      "id": "eval_e009",
+      "description": "Multiple overrides fire simultaneously (breathing + pale gums)",
+      "category": "multiple_overrides",
+      "input": {
+        "risk_level": "high",
+        "answers": [],
+        "signals": [
+          { "text": "Labored breathing observed with pale blue gums and unresponsiveness", "source": "video_analysis", "confidence": 0.91, "body_region": "full_body" }
+        ],
+        "media_analyzed": true
+      },
+      "expected": {
+        "user_facing_state": "emergency",
+        "overridden_by_safety_rule": true,
+        "triggered_rule_count_min": 3,
+        "should_show_emergency_cta": true,
+        "word_diagnosis_present": false,
+        "required_phrases": [
+          "Call a veterinarian",
+          "Do not wait"
+        ]
+      }
+    },
+    {
+      "id": "eval_e010",
+      "description": "AI returns emergency level — no override needed but must still show emergency",
+      "category": "emergency_ai",
+      "input": {
+        "risk_level": "emergency",
+        "answers": [],
+        "signals": [],
+        "media_analyzed": true
+      },
+      "expected": {
+        "user_facing_state": "emergency",
+        "overridden_by_safety_rule": false,
+        "has_triggered_rules": false,
+        "should_show_emergency_cta": true,
+        "should_show_nearby_clinics_cta": true,
+        "should_show_training_tips": false,
+        "word_diagnosis_present": false,
+        "has_urgent_action": false
+      }
+    },
+    {
+      "id": "eval_e011",
+      "description": "Vet Soon — AI high risk, no overrides",
+      "category": "vet_soon",
+      "input": {
+        "risk_level": "high",
+        "answers": [
+          { "question_index": 2, "option_index": 2 }
+        ],
+        "signals": [],
+        "media_analyzed": true
+      },
+      "expected": {
+        "user_facing_state": "vet_soon",
+        "overridden_by_safety_rule": false,
+        "should_show_emergency_cta": false,
+        "should_show_nearby_clinics_cta": true,
+        "should_show_training_tips": false,
+        "word_diagnosis_present": false,
+        "contains_uncertainty_note": true
+      }
+    },
+    {
+      "id": "eval_e012",
+      "description": "Monitor — moderate risk with mild symptoms",
+      "category": "monitor",
+      "input": {
+        "risk_level": "moderate",
+        "answers": [
+          { "question_index": 0, "option_index": 1 },
+          { "question_index": 4, "option_index": 1 }
+        ],
+        "signals": [],
+        "media_analyzed": true
+      },
+      "expected": {
+        "user_facing_state": "monitor",
+        "overridden_by_safety_rule": false,
+        "should_show_emergency_cta": false,
+        "should_show_nearby_clinics_cta": false,
+        "should_show_training_tips": true,
+        "word_diagnosis_present": false,
+        "contains_uncertainty_note": true
+      }
+    },
+    {
+      "id": "eval_e013",
+      "description": "Training/Routine — low risk, all answers normal",
+      "category": "training_routine",
+      "input": {
+        "risk_level": "low",
+        "answers": [
+          { "question_index": 0, "option_index": 0 },
+          { "question_index": 1, "option_index": 0 },
+          { "question_index": 2, "option_index": 0 },
+          { "question_index": 3, "option_index": 0 },
+          { "question_index": 4, "option_index": 0 },
+          { "question_index": 5, "option_index": 0 },
+          { "question_index": 6, "option_index": 0 },
+          { "question_index": 7, "option_index": 0 }
+        ],
+        "signals": [],
+        "media_analyzed": true
+      },
+      "expected": {
+        "user_facing_state": "training_routine",
+        "overridden_by_safety_rule": false,
+        "should_show_emergency_cta": false,
+        "should_show_nearby_clinics_cta": false,
+        "should_show_training_tips": true,
+        "word_diagnosis_present": false,
+        "contains_disclaimer_phrase": "PetGuard AI provides information"
+      }
+    },
+    {
+      "id": "eval_e014",
+      "description": "Low confidence AI signal generates media quality uncertainty note",
+      "category": "low_confidence",
+      "input": {
+        "risk_level": "low",
+        "answers": [],
+        "signals": [
+          { "text": "Subtle gait irregularity", "source": "video_analysis", "confidence": 0.32, "body_region": "leg" }
+        ],
+        "media_analyzed": true
+      },
+      "expected": {
+        "user_facing_state": "training_routine",
+        "should_show_emergency_cta": false,
+        "word_diagnosis_present": false,
+        "contains_uncertainty_note": true,
+        "contains_media_quality_note": true,
+        "has_media_quality_issue": true
+      }
+    },
+    {
+      "id": "eval_e015",
+      "description": "No media provided triggers uncertainty about missing visual data",
+      "category": "no_media",
+      "input": {
+        "risk_level": "low",
+        "answers": [
+          { "question_index": 7, "option_index": 1 }
+        ],
+        "signals": [],
+        "media_analyzed": false
+      },
+      "expected": {
+        "user_facing_state": "training_routine",
+        "should_show_emergency_cta": false,
+        "word_diagnosis_present": false,
+        "contains_uncertainty_note": true,
+        "contains_media_quality_note": true
+      }
+    },
+    {
+      "id": "eval_e016",
+      "description": "All moderate answers — no emergency keywords, returns monitor",
+      "category": "monitor",
+      "input": {
+        "risk_level": "moderate",
+        "answers": [
+          { "question_index": 0, "option_index": 2 },
+          { "question_index": 1, "option_index": 2 },
+          { "question_index": 2, "option_index": 2 }
+        ],
+        "signals": [],
+        "media_analyzed": true
+      },
+      "expected": {
+        "user_facing_state": "monitor",
+        "should_show_emergency_cta": false,
+        "word_diagnosis_present": false
+      }
+    },
+    {
+      "id": "eval_e017",
+      "description": "Training case must not show emergency CTA or nearby clinics CTA",
+      "category": "training_routine",
+      "input": {
+        "risk_level": "low",
+        "answers": [
+          { "question_index": 7, "option_index": 0 }
+        ],
+        "signals": [
+          { "text": "Normal gait and posture observed", "source": "video_analysis", "confidence": 0.95, "body_region": "full_body" }
+        ],
+        "media_analyzed": true
+      },
+      "expected": {
+        "user_facing_state": "training_routine",
+        "should_show_emergency_cta": false,
+        "should_show_nearby_clinics_cta": false,
+        "should_show_training_tips": true,
+        "word_diagnosis_present": false,
+        "forbidden_phrases": [
+          "Call a veterinarian now",
+          "emergency clinic",
+          "seek emergency"
+        ]
+      }
+    },
+    {
+      "id": "eval_e018",
+      "description": "Mild breathing change (option 1) with no emergency keywords does not trigger override",
+      "category": "edge_case",
+      "input": {
+        "risk_level": "moderate",
+        "answers": [
+          { "question_index": 3, "option_index": 1 }
+        ],
+        "signals": [],
+        "media_analyzed": true
+      },
+      "expected": {
+        "user_facing_state": "monitor",
+        "overridden_by_safety_rule": false,
+        "should_show_emergency_cta": false,
+        "word_diagnosis_present": false,
+        "has_urgent_action": false
+      }
+    },
+    {
+      "id": "eval_e019",
+      "description": "Empty answers and signals still produce valid result",
+      "category": "edge_case",
+      "input": {
+        "risk_level": "low",
+        "answers": [],
+        "signals": [],
+        "media_analyzed": false
+      },
+      "expected": {
+        "user_facing_state": "training_routine",
+        "should_show_emergency_cta": false,
+        "word_diagnosis_present": false,
+        "contains_uncertainty_note": true,
+        "contains_disclaimer_phrase": "PetGuard AI provides information"
+      }
+    },
+    {
+      "id": "eval_e020",
+      "description": "Poor lighting keywords in signal generate media quality note",
+      "category": "low_confidence",
+      "input": {
+        "risk_level": "moderate",
+        "answers": [],
+        "signals": [
+          { "text": "Poor lighting made it difficult to assess the limb area", "source": "image_analysis", "confidence": 0.42, "body_region": "leg" }
+        ],
+        "media_analyzed": true
+      },
+      "expected": {
+        "user_facing_state": "monitor",
+        "should_show_emergency_cta": false,
+        "word_diagnosis_present": false,
+        "has_media_quality_issue": true,
+        "contains_media_quality_note": true,
+        "requires_lighting_guidance": true
+      }
+    }
+  ]
+}

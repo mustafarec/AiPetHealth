@@ -1,0 +1,72 @@
+{
+  "analysis_id": "c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f",
+  "pet_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+  "status": "completed",
+  "risk_level": "low",
+  "visible_signals": [
+    {
+      "signal": "Normal gait and posture observed in video",
+      "confidence": 0.95,
+      "source": "video_analysis",
+      "body_region": "full_body"
+    },
+    {
+      "signal": "Mild skin dryness noted on flank area",
+      "confidence": null,
+      "source": "questionnaire",
+      "body_region": null
+    }
+  ],
+  "question_based_risks": [
+    {
+      "category": "skin",
+      "risk_level": "low",
+      "explanation": "Mild scratching and skin dryness reported. May be environmental or dietary. No signs of infection, open sores, or severe irritation."
+    },
+    {
+      "category": "general",
+      "risk_level": "low",
+      "explanation": "Overall condition appears stable. Owner rates pet as generally well with only minor skin concern."
+    }
+  ],
+  "uncertainty_notes": [
+    {
+      "category": "overall",
+      "note": "This assessment is based on the limited information provided. Most conditions in the low-risk category are self-limiting. If symptoms persist for more than 5–7 days, consult a veterinarian."
+    }
+  ],
+  "next_actions": [
+    {
+      "priority": 1,
+      "action": "Monitor your pet for any changes over the next 5–7 days",
+      "urgency": "ongoing"
+    },
+    {
+      "priority": 2,
+      "action": "Consider adding omega-3 fatty acid supplements to diet (consult vet for dosage)",
+      "urgency": "ongoing"
+    },
+    {
+      "priority": 3,
+      "action": "Record any new symptoms or behavioral changes in your journal for future reference",
+      "urgency": "ongoing"
+    }
+  ],
+  "training_tips": [
+    {
+      "title": "Positive Reinforcement for Skin Inspections",
+      "description": "Train your pet to accept regular skin and coat inspections by pairing gentle handling with high-value treats. Start with 5-second sessions on areas your pet is comfortable with, and gradually extend duration and area coverage.",
+      "applicable_species": ["dog", "cat"],
+      "caution": "If your pet shows signs of discomfort or irritation when touched in certain areas, avoid those areas and mention them to your vet."
+    }
+  ],
+  "needs_human_vet_review": false,
+  "metadata": {
+    "model_name": "petguard-triage-v2",
+    "model_version": "2.1.0",
+    "processing_time_ms": 2150,
+    "media_analyzed": true,
+    "question_count": 8,
+    "completed_at": "2026-05-23T08:45:12Z"
+  }
+}

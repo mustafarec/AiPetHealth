@@ -1,0 +1,9 @@
+{
+  "upload_url": "https://project.supabase.co/storage/v1/object/upload/sign/private%2Fmedia%2Fuser_abc%2Fpet_xyz%2Fanalysis_123%2Fbuddy_limping.jpg?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "storage_path": "private/media/user_abc/pet_xyz/analysis_123/buddy_limping.jpg",
+  "expires_at": "2026-05-23T10:35:00Z",
+  "headers": {
+    "Content-Type": "image/jpeg",
+    "x-upsert": "true"
+  }
+}

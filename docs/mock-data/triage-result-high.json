@@ -1,0 +1,86 @@
+{
+  "analysis_id": "f1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c",
+  "pet_id": "d5e6f7a8-b9c0-4d1e-2f3a-4b5c6d7e8f9a",
+  "status": "completed",
+  "risk_level": "high",
+  "visible_signals": [
+    {
+      "signal": "Significant weight-bearing asymmetry in hind limbs",
+      "confidence": 0.91,
+      "source": "video_analysis",
+      "body_region": "hind_limbs"
+    },
+    {
+      "signal": "Visible swelling around left carpus joint",
+      "confidence": 0.78,
+      "source": "image_analysis",
+      "body_region": "carpus_left"
+    },
+    {
+      "signal": "Frequent licking at affected joint area",
+      "confidence": 0.85,
+      "source": "video_analysis",
+      "body_region": "carpus_left"
+    },
+    {
+      "signal": "Restlessness and inability to settle reported",
+      "confidence": null,
+      "source": "questionnaire",
+      "body_region": null
+    }
+  ],
+  "question_based_risks": [
+    {
+      "category": "mobility",
+      "risk_level": "high",
+      "explanation": "Significant gait abnormality with visible joint swelling suggests an active inflammatory or traumatic condition. Requires prompt veterinary assessment."
+    },
+    {
+      "category": "behavior",
+      "risk_level": "moderate",
+      "explanation": "Restlessness likely secondary to pain/discomfort from the joint issue."
+    }
+  ],
+  "uncertainty_notes": [
+    {
+      "category": "overall",
+      "note": "This assessment is not a diagnosis. The visible signals suggest a condition that warrants prompt professional evaluation. Several conditions can present with similar signs."
+    },
+    {
+      "category": "model_limitation",
+      "note": "The current model cannot differentiate between inflammatory, infectious, and traumatic causes of joint swelling based on visual analysis alone. Diagnostic imaging and physical examination are required."
+    }
+  ],
+  "next_actions": [
+    {
+      "priority": 1,
+      "action": "Contact your veterinarian today and request an appointment within 24 hours",
+      "urgency": "within_24h"
+    },
+    {
+      "priority": 2,
+      "action": "Apply a cold compress to the swollen area for 10 minutes, 3–4 times daily to reduce inflammation",
+      "urgency": "immediate"
+    },
+    {
+      "priority": 3,
+      "action": "Prevent your pet from licking the affected area — consider an Elizabethan collar if needed",
+      "urgency": "immediate"
+    },
+    {
+      "priority": 4,
+      "action": "Do not administer any human pain medications — many are toxic to pets",
+      "urgency": "immediate"
+    }
+  ],
+  "training_tips": null,
+  "needs_human_vet_review": true,
+  "metadata": {
+    "model_name": "petguard-triage-v2",
+    "model_version": "2.1.0",
+    "processing_time_ms": 4102,
+    "media_analyzed": true,
+    "question_count": 8,
+    "completed_at": "2026-05-23T16:22:05Z"
+  }
+}

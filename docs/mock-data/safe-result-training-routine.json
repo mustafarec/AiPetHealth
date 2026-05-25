@@ -1,0 +1,24 @@
+{
+  "user_facing_state": "training_routine",
+  "overridden_by_safety_rule": false,
+  "triggered_rules": [],
+  "safety_summary": "Your pet appears to be doing well based on what was shared. A few routine suggestions are provided below to help maintain good health.",
+  "observations": [
+    { "text": "Normal gait and posture observed", "source": "visual" },
+    { "text": "Mild skin dryness noted on flank area", "source": "reported" }
+  ],
+  "uncertainty": [
+    { "text": "This information is for guidance only. It is not a medical diagnosis. A veterinarian should evaluate your pet for any health concerns.", "category": "overall" }
+  ],
+  "actions": [
+    { "priority": 1, "text": "Monitor your pet for any changes over the next 5-7 days", "is_urgent": false },
+    { "priority": 2, "text": "Consider adding omega-3 supplements to diet (consult vet for dosage)", "is_urgent": false },
+    { "priority": 3, "text": "Record any new symptoms in your journal", "is_urgent": false }
+  ],
+  "training_tips": [
+    { "title": "Positive Reinforcement for Skin Inspections", "description": "Train your pet to accept regular skin and coat inspections by pairing gentle handling with treats.", "applicable_species": ["dog", "cat"], "caution": null },
+    { "title": "Regular Grooming Routine", "description": "Brush your pet's coat 2-3 times per week to distribute natural oils and catch skin issues early.", "applicable_species": ["dog", "cat"], "caution": null }
+  ],
+  "disclaimer": "PetGuard AI provides information to help you make decisions about your pet's care. It is not a medical diagnosis and does not replace a veterinarian's examination.",
+  "media_quality": []
+}

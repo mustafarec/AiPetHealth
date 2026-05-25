@@ -1,0 +1,25 @@
+{
+  "user_facing_state": "monitor",
+  "overridden_by_safety_rule": false,
+  "triggered_rules": [],
+  "safety_summary": "Some changes were noted that are worth watching. These signs are not urgent, but keeping track of your pet's condition over the next few days is a good idea.",
+  "observations": [
+    { "text": "Slight right-hind-limb favoring detected", "source": "visual" },
+    { "text": "Reduced appetite reported over 48 hours", "source": "reported" },
+    { "text": "Mild lethargy during afternoon periods", "source": "reported" }
+  ],
+  "uncertainty": [
+    { "text": "This information is for guidance only. It is not a medical diagnosis. A veterinarian should evaluate your pet for any health concerns.", "category": "overall" },
+    { "text": "Video angle was suboptimal for full gait analysis. A side-view video would improve confidence.", "category": "media_quality" }
+  ],
+  "actions": [
+    { "priority": 1, "text": "Schedule a non-emergency veterinary appointment within 48 hours", "is_urgent": false },
+    { "priority": 2, "text": "Keep a symptom diary with notes and photos", "is_urgent": false },
+    { "priority": 3, "text": "Avoid strenuous activity until evaluated", "is_urgent": false }
+  ],
+  "training_tips": [
+    { "title": "Gentle Range-of-Motion Exercises", "description": "Gently move affected joints through their natural range 3-5 times per session.", "applicable_species": ["dog"], "caution": "Stop if your pet shows any sign of pain." }
+  ],
+  "disclaimer": "PetGuard AI provides information to help you make decisions about your pet's care. It is not a medical diagnosis and does not replace a veterinarian's examination.",
+  "media_quality": ["Some visual observations had low confidence. Recording in good lighting with a steady camera can improve results."]
+}
